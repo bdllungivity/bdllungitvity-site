@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDL Lungivity | Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #0a5c8c;
+            --secondary-blue: #1c8bc5;
+            --accent-teal: #2ab7ca;
+            --light-blue: #e6f4f9;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --light-gray: #f5f7fa;
+            --white: #ffffff;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        }
+        
+        body {
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-blue);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .logo-text span {
+            color: var(--accent-teal);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .cta-button {
+            background: var(--gradient-blue);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(10, 92, 140, 0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(10, 92, 140, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-blue) 0%, rgba(255,255,255,1) 100%);
+            padding: 150px 0 80px;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .ai-badge {
+            display: inline-block;
+            background-color: var(--accent-teal);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Mission & Vision Section */
+        .mission-vision {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--medium-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .mv-cards {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .mv-card {
+            flex: 1;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mv-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .mv-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        /* AI Home Care Section */
+        .ai-homecare {
+            padding: 80px 0;
+            background-color: var(--light-blue);
+        }
+        
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .ai-feature {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .ai-feature i {
+            font-size: 2rem;
+            color: var(--accent-teal);
+            margin-bottom: 20px;
+        }
+        
+        .ai-feature h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--gradient-blue);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button.light {
+            background-color: white;
+            color: var(--primary-blue);
+        }
+        
+        .cta-button.light:hover {
+            background-color: var(--light-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        /* Ensure footer logo is clearly visible */
+        footer .logo {
+            margin-bottom: 20px;
+        }
+        
+        footer .logo-text {
+            color: white;
+        }
+        
+        footer .logo-text span {
+            color: var(--accent-teal);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaaaaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Custom SVG Illustration */
+        .illustration-container {
+            width: 100%;
+            max-width: 570px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text, .hero-image {
+                width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .mv-cards {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 180px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+/* Products page specific */
+        .products-hero {
+            background: linear-gradient(135deg, var(--light-blue) 0%, rgba(255,255,255,1) 100%);
+            padding: 150px 0 80px;
+        }
+
+        .products-hero h1 {
+            font-size: 3.0rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .products-hero p {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            max-width: 700px;
+        }
+
+        .product-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .product-section.alt {
+            background-color: var(--light-gray);
+        }
+
+        .product-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: stretch; /* match heights */
+        }
+
+        .product-images {
+            display: grid;
+            grid-auto-rows: 1fr;
+            gap: 15px;
+            height: 100%;
+        }
+
+        /* show full product, no cropping */
+        .product-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .product-copy p { margin-bottom: 10px; }
+
+        .product-copy ul { margin-left: 20px; }
+
+        .product-copy li { margin-bottom: 10px; }
+
+        .product-cta-row {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .product-block { grid-template-columns: 1fr; }
+            .product-images { height: auto; }
+            .product-images img { height: auto; max-height: 280px; }
+        }
+    </style>
+</head>
+<body>
+<!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-lungs logo-icon"></i>
+                <div class="logo-text">BDL <span>Lungivity</span></div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#mission">Mission & Vision</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="index.html#ai-homecare">AI Home Care</a></li>
+                    <li><a href="index.html#technology">Technology</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a class="cta-button" href="mailto:sales@bdllungivity.com?subject=Quote%20Request%20-%20BDL%20Products" style="display:inline-block; text-decoration:none;">Request Demo</a>
+        </div>
+    </header>
+
+<!-- Products Hero -->
+    <section class="products-hero" id="products">
+        <div class="container">
+            <h1>Products</h1>
+            <p>Clinically driven respiratory consumables designed for hospital and homecare environments.</p>
+        </div>
+    </section>
+
+    <!-- Masks -->
+    <section class="product-section alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Masks</h2>
+                <p>NIV, Full-Face, and Nasal Masks — Clinical & Homecare Applications</p>
+            </div>
+
+            <div class="product-block">
+                <div class="product-images">
+                    <img src="assets/img/products/mask-fullface.png" alt="Full Face Mask">
+                    <img src="assets/img/products/mask-oral-nasal.png" alt="Oral-Nasal Mask">
+                    <img src="assets/img/products/Mask-Nasal.jpg" alt="Nasal Mask">
+                </div>
+
+                <div class="product-copy">
+                    <ul>
+                        <li><strong>Liquid Silicon Cushion Design</strong>
+                            <ul>
+                                <li>Reduce pressure-induced skin injury</li>
+                                <li>Improve sealing with minimum leak</li>
+                                <li>Patented detachable cushion for easy cleaning</li>
+                            </ul>
+                        </li>
+
+                        <li><strong>Multiple elbow options (color-coded)</strong>
+                            <ul>
+                                <li>Standard non-vented</li>
+                                <li>Non-vented with AAV</li>
+                                <li>Vented with AAV</li>
+                                <li>Patented quick switch design</li>
+                            </ul>
+                        </li>
+
+                        <li><strong>Headgear</strong>
+                            <ul>
+                                <li>Biocompatible material</li>
+                                <li>Hemmed edges improve long-term wear comfort</li>
+                            </ul>
+                        </li>
+                    </ul>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breathing Circuits -->
+    <section class="product-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Breathing Circuits</h2>
+                <p>Standard, Heated, and Specialty Breathing Circuits</p>
+            </div>
+
+            <div class="product-block">
+                <div class="product-copy">
+                    <ul>
+                        <li><strong>Smooth bore circuit</strong>
+                            <ul>
+                                <li>Minimize flow resistance</li>
+                                <li>Reduce contamination</li>
+                            </ul>
+                        </li>
+                        <li><strong>Embedded wire</strong>
+                            <ul>
+                                <li>Reduce condensation</li>
+                                <li>Improve heating homogeneity</li>
+                            </ul>
+                        </li>
+                        <li><strong>Integrated cuff design with embedded temperature sensor</strong>
+                            <ul>
+                                <li>Improve workflow</li>
+                                <li>Reduce operation error</li>
+                                <li>Improve durability</li>
+                            </ul>
+                        </li>
+                    </ul>
+</div>
+
+                <div class="product-images">
+                    <img src="assets/img/products/Circuit-heatedwire.jpg" alt="Heated Breathing Circuit">
+                    <img src="assets/img/products/Circuits-Standard.png" alt="Standard Breathing Circuit">
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo">
+                        <i class="fas fa-lungs logo-icon"></i>
+                        <div class="logo-text">BDL <span>Lungivity</span></div>
+                    </div>
+                    <p style="margin-top: 20px; color: #cccccc;">AI-powered respiratory health solutions for proactive home care and better patient outcomes.</p>
+                    <div style="margin-top: 22px; display:flex; flex-wrap:wrap; gap: 10px;">
+                        <a class="cta-button light" href="mailto:info@bdllungivity.com?subject=Investor%20Inquiry%20-%20BDL%20Lungivity" style="display:inline-block; text-decoration:none; padding: 8px 18px; border-radius: 22px;">Investor Inquiry</a>
+                        <a class="cta-button light" href="mailto:info@bdllungivity.com?subject=Distributor%20Inquiry%20-%20BDL%20Lungivity" style="display:inline-block; text-decoration:none; padding: 8px 18px; border-radius: 22px;">Distributor Inquiry</a>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="color: white; font-size: 18px;"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="color: white; font-size: 18px;"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="color: white; font-size: 18px;"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="color: white; font-size: 18px;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#mission">Mission & Vision</a></li>
+                        <li><a href="products.html">Products</a></li>
+                         <li><a href="index.html#ai-homecare">AI Home Care</a></li>
+                        <li><a href="index.html#technology">Technology</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="mailto:info@bdllungivity.com"><i class="fas fa-envelope"></i> info@bdllungivity.com</a></li>
+                        <li><a href="tel:+19493850208"><i class="fas fa-phone"></i> (949) 385-0208</a></li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9am-5pm PST</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 1750 W Carson St, Torrance, CA, 90501</li>
+                        <li><i class="fas fa-phone"></i> (949) 385-0208</li>
+                        <li><i class="fas fa-envelope"></i> info@bdllungivity.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <!-- Updated year to 2025 -->
+                <p>&copy; 2025 BDL Lungivity. All rights reserved. | AI-Driven Respiratory Health Solutions</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

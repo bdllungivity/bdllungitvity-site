@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDL Lungivity | AI-Driven Respiratory Home Care</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #0a5c8c;
+            --secondary-blue: #1c8bc5;
+            --accent-teal: #2ab7ca;
+            --light-blue: #e6f4f9;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --light-gray: #f5f7fa;
+            --white: #ffffff;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        }
+        
+        body {
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-blue);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .logo-text span {
+            color: var(--accent-teal);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .cta-button {
+            background: var(--gradient-blue);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(10, 92, 140, 0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(10, 92, 140, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-blue) 0%, rgba(255,255,255,1) 100%);
+            padding: 150px 0 80px;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .ai-badge {
+            display: inline-block;
+            background-color: var(--accent-teal);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Mission & Vision Section */
+        .mission-vision {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--medium-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .mv-cards {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .mv-card {
+            flex: 1;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mv-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .mv-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        /* AI Home Care Section */
+        .ai-homecare {
+            padding: 80px 0;
+            background-color: var(--light-blue);
+        }
+        
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .ai-feature {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .ai-feature i {
+            font-size: 2rem;
+            color: var(--accent-teal);
+            margin-bottom: 20px;
+        }
+        
+        .ai-feature h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--gradient-blue);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button.light {
+            background-color: white;
+            color: var(--primary-blue);
+        }
+        
+        .cta-button.light:hover {
+            background-color: var(--light-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        /* Ensure footer logo is clearly visible */
+        footer .logo {
+            margin-bottom: 20px;
+        }
+        
+        footer .logo-text {
+            color: white;
+        }
+        
+        footer .logo-text span {
+            color: var(--accent-teal);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaaaaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Custom SVG Illustration */
+        .illustration-container {
+            width: 100%;
+            max-width: 570px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text, .hero-image {
+                width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .mv-cards {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 180px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-lungs logo-icon"></i>
+                <div class="logo-text">BDL <span>Lungivity</span></div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#mission">Mission & Vision</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="#ai-homecare">AI Home Care</a></li>
+                    <li><a href="#technology">Technology</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <a class="cta-button" href="#contact" style="display:inline-block; text-decoration:none;">Request Demo</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="ai-badge">AI-Powered Respiratory Health</div>
+                <h1>Transforming Respiratory Care with Intelligent Home Solutions</h1>
+                <p>BDL Lungivity harnesses the power of artificial intelligence to deliver proactive, personalized respiratory care directly to your home. Our technology detects early warning signs, predicts exacerbations, and empowers patients to take control of their lung health.</p>
+                <a class="cta-button" href="#ai-homecare" style="display:inline-block; text-decoration:none;">Learn How It Works</a>
+            </div>
+            <div class="hero-image">
+                <div class="illustration-container">
+                    <!-- Custom AI home monitoring illustration -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 450">
+                        <defs>
+                            <linearGradient id="gradientBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e6f4f9" />
+                                <stop offset="100%" stop-color="#ffffff" />
+                            </linearGradient>
+                            <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0a5c8c" />
+                                <stop offset="100%" stop-color="#1c8bc5" />
+                            </linearGradient>
+                            <linearGradient id="tealGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2ab7ca" />
+                                <stop offset="100%" stop-color="#4cd8ea" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Background -->
+                        <rect width="560" height="450" fill="url(#gradientBg)" />
+                        
+                        <!-- Home outline -->
+                        <rect x="80" y="120" width="400" height="250" rx="15" fill="white" stroke="#0a5c8c" stroke-width="2" />
+                        
+                        <!-- Roof -->
+                        <polygon points="80,120 480,120 530,80 30,80" fill="#e6f4f9" stroke="#0a5c8c" stroke-width="2" />
+                        
+                        <!-- Door -->
+                        <rect x="200" y="210" width="60" height="100" rx="5" fill="url(#blueGradient)" />
+                        <circle cx="230" cy="280" r="3" fill="white" />
+                        
+                        <!-- Windows -->
+                        <rect x="100" y="150" width="80" height="60" rx="5" fill="#f5f7fa" stroke="#0a5c8c" stroke-width="1.5" />
+                        <rect x="380" y="150" width="80" height="60" rx="5" fill="#f5f7fa" stroke="#0a5c8c" stroke-width="1.5" />
+                        
+                        <!-- Person sitting -->
+                        <circle cx="300" cy="280" r="20" fill="url(#blueGradient)" />
+                        <rect x="285" y="300" width="30" height="40" rx="5" fill="#333333" />
+                        
+                        <!-- AI monitoring device -->
+                        <rect x="320" y="200" width="120" height="80" rx="10" fill="white" stroke="#2ab7ca" stroke-width="2.5" />
+                        
+                        <!-- Device screen with data -->
+                        <rect x="330" y="210" width="100" height="60" rx="5" fill="#f5f7fa" />
+                        <path d="M340,230 Q360,220 380,225 Q400,235 420,230" fill="none" stroke="#2ab7ca" stroke-width="2" stroke-linecap="round" />
+                        <path d="M340,250 Q360,240 380,245 Q400,255 420,250" fill="none" stroke="#0a5c8c" stroke-width="2" stroke-linecap="round" stroke-dasharray="4,4" />
+                        
+                        <!-- Connection lines -->
+                        <path d="M300,280 Q310,270 320,240" fill="none" stroke="#2ab7ca" stroke-width="1.5" stroke-dasharray="5,3" />
+                        
+                        <!-- Floating data particles -->
+                        <g>
+                            <circle cx="350" cy="130" r="5" fill="#2ab7ca">
+                                <animate attributeName="cy" values="130;110;130" dur="3s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx="400" cy="110" r="6" fill="#0a5c8c">
+                                <animate attributeName="cx" values="400;420;400" dur="4s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx="450" cy="140" r="4" fill="#2ab7ca">
+                                <animate attributeName="r" values="4;6;4" dur="2.5s" repeatCount="indefinite" />
+                            </circle>
+                        </g>
+                        
+                        <!-- AI brain icon -->
+                        <path d="M470,300 Q490,280 510,300 Q530,320 510,340 Q490,360 470,340 Q450,320 470,300Z" fill="url(#tealGradient)" opacity="0.9" />
+                        <path d="M480,310 L485,315 L495,305 M500,315 L505,320 M490,330 L495,335" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" />
+                        
+                        <!-- Labels -->
+                        <text x="100" y="110" font-family="Arial" font-size="14" font-weight="bold" fill="#0a5c8c">Home Environment</text>
+                        <text x="323" y="195" font-family="Arial" font-size="12" font-weight="bold" fill="#333333">AI Monitor</text>
+                        <text x="468" y="292" font-family="Arial" font-size="12" font-weight="bold" fill="#333333">AI Analysis</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision" id="mission">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Mission & Vision</h2>
+                <p>Driving innovation in respiratory health through AI-powered technology that makes advanced care accessible to everyone, everywhere.</p>
+            </div>
+            
+            <div class="mv-cards">
+                <div class="mv-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To revolutionize respiratory health management by developing intelligent, accessible AI solutions that predict, prevent, and personalize care—transforming how patients and clinicians monitor and manage lung conditions from the comfort of home.</p>
+                </div>
+                
+                <div class="mv-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>A future where respiratory diseases are managed proactively rather than reactively, where AI-driven insights empower individuals to breathe easier, and where advanced pulmonary care is democratized through technology that bridges the gap between clinic and home.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Home Care Section -->
+    <section class="ai-homecare" id="ai-homecare">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI-Driven Home Respiratory Care</h2>
+                <p>Our platform combines medical expertise with cutting-edge artificial intelligence to deliver comprehensive respiratory monitoring and management at home.</p>
+            </div>
+            
+            <div class="ai-features">
+                <div class="ai-feature">
+                    <i class="fas fa-brain"></i>
+                    <h3>Predictive Analytics</h3>
+                    <p>Our AI algorithms analyze respiratory patterns to predict potential exacerbations days before symptoms become severe, allowing for early intervention.</p>
+                </div>
+                
+                <div class="ai-feature">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Virtual Care Team</h3>
+                    <p>Seamless integration with healthcare providers, enabling remote monitoring and timely adjustments to treatment plans based on real-time data.</p>
+                </div>
+                
+                <div class="ai-feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Patient Empowerment</h3>
+                    <p>Intuitive mobile app provides personalized insights, medication reminders, and educational content to help patients actively manage their condition.</p>
+                </div>
+                
+                <div class="ai-feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Data Security & Privacy</h3>
+                    <p>Enterprise-grade encryption and HIPAA-compliant data handling ensure all health information remains private and secure.</p>
+                </div>
+                
+                <div class="ai-feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Continuous Monitoring</h3>
+                    <p>24/7 tracking of key respiratory metrics with intelligent alerts for concerning trends or deviations from baseline health patterns.</p>
+                </div>
+                
+                <div class="ai-feature">
+                    <i class="fas fa-clinic-medical"></i>
+                    <h3>Clinical Integration</h3>
+                    <p>Compatible with existing healthcare systems, providing clinicians with actionable insights to support data-driven decision making.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Technology Section -->
+    <section class="mission-vision" id="technology">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technology</h2>
+                <p>A modular, AI-driven platform designed for proactive respiratory care—integrating home devices, clinical workflows, and secure data pipelines.</p>
+            </div>
+
+            <div class="mv-cards">
+                <div class="mv-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Connected Home Devices</h3>
+                    <p>Integrates respiratory devices and at-home monitoring to continuously capture relevant signals and support longitudinal insights.</p>
+                </div>
+
+                <div class="mv-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>AI Risk Stratification</h3>
+                    <p>Algorithms identify trends and early warning patterns to enable timely interventions and reduce avoidable escalations.</p>
+                </div>
+            </div>
+
+            <div class="ai-features" style="margin-top: 10px;">
+                <div class="ai-feature">
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>Security by Design</h3>
+                    <p>Encryption in transit and at rest, role-based access, and privacy-first architecture to support enterprise deployments.</p>
+                </div>
+
+                <div class="ai-feature">
+                    <i class="fas fa-plug-circle-bolt"></i>
+                    <h3>Clinical & Partner Integration</h3>
+                    <p>Designed to connect with existing systems and partner workflows—supporting pilots, distribution, and scaled rollouts.</p>
+                </div>
+
+                <div class="ai-feature">
+                    <i class="fas fa-chart-simple"></i>
+                    <h3>Actionable Insights</h3>
+                    <p>Transforms raw data into clear, decision-ready signals for patients, providers, and care teams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Respiratory Care?</h2>
+            <p>Join healthcare providers, patients, and innovators who are already experiencing the future of respiratory health management with BDL Lungivity's AI-driven home care solutions.</p>
+            <a class="cta-button light" href="mailto:info@bdllungivity.com?subject=Partnership%20Inquiry%20-%20BDL%20Lungivity" style="display:inline-block; text-decoration:none;">Partner With Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo">
+                        <i class="fas fa-lungs logo-icon"></i>
+                        <div class="logo-text">BDL <span>Lungivity</span></div>
+                    </div>
+                    <p style="margin-top: 20px; color: #cccccc;">AI-powered respiratory health solutions for proactive home care and better patient outcomes.</p>
+                    <div style="margin-top: 22px; display:flex; flex-wrap:wrap; gap: 10px;">
+                        <a class="cta-button light" href="mailto:info@bdllungivity.com?subject=Investor%20Inquiry%20-%20BDL%20Lungivity" style="display:inline-block; text-decoration:none; padding: 8px 18px; border-radius: 22px;">Investor Inquiry</a>
+                        <a class="cta-button light" href="mailto:info@bdllungivity.com?subject=Distributor%20Inquiry%20-%20BDL%20Lungivity" style="display:inline-block; text-decoration:none; padding: 8px 18px; border-radius: 22px;">Distributor Inquiry</a>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="color: white; font-size: 18px;"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="color: white; font-size: 18px;"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="color: white; font-size: 18px;"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="color: white; font-size: 18px;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#mission">Mission & Vision</a></li>
+                        <li><a href="products.html">Products</a></li>
+                         <li><a href="#ai-homecare">AI Home Care</a></li>
+                        <li><a href="#technology">Technology</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="mailto:info@bdllungivity.com"><i class="fas fa-envelope"></i> info@bdllungivity.com</a></li>
+                        <li><a href="tel:+19493850208"><i class="fas fa-phone"></i> (949) 385-0208</a></li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9am-5pm PST</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 1750 W Carson St, Torrance, CA, 90501</li>
+                        <li><i class="fas fa-phone"></i> (949) 385-0208</li>
+                        <li><i class="fas fa-envelope"></i> info@bdllungivity.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <!-- Updated year to 2025 -->
+                <p>&copy; 2025 BDL Lungivity. All rights reserved. | AI-Driven Respiratory Health Solutions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .footer-column a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+                    });
+        });
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.08)';
+            }
+        });
+    </script>
+</body>
+</html>```
+
